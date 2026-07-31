@@ -1,0 +1,9 @@
+services:
+  commit-doctor:
+    build: .
+    image: commit-doctor:latest
+    container_name: commit-doctor
+    ports:
+      # "ホスト:コンテナ"。docker run の -p 8080:8000 と同じ意味
+      - "8080:8000"
+    restart: unless-stopped
