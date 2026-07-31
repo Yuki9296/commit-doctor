@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit Doctor — コミットメッセージ健康診断</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+<header>
+  <h1>🩺 Commit Doctor</h1>
+  <p class="tagline">git のコミットメッセージを 7 つの観点で採点し、改善案を処方します。</p>
+</header>
+
+<main>
+  <section class="panel" id="input-panel">
+    <h2>1. 入力</h2>
+    <p class="hint">
+      <code>git log</code> の出力をそのまま貼り付けてください。
+      <code>git log --oneline</code> や、1 行 1 件のメッセージ列も自動で判別します。
+    </p>
+    <div class="sample-buttons" id="sample-buttons"></div>
+    <textarea id="log-input" spellcheck="false"
+      placeholder="git log の出力をここに貼り付け…"></textarea>
+    <div class="actions">
+      <button id="analyze-btn" class="primary">診断する</button>
+      <button id="clear-btn">クリア</button>
+      <span id="status" class="status"></span>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="result-panel">
+    <h2>2. 診断結果</h2>
+
+    <div class="overview">
+      <div class="gauge">
+        <div class="grade" id="grade">–</div>
+        <div class="score"><span id="score">0</span><small>/100</small></div>
+      </div>
+      <dl class="stats">
+        <div><dt>診断したコミット数</dt><dd id="stat-count">–</dd></div>
+        <div><dt>Conventional Commits 準拠率</dt><dd id="stat-conv">–</dd></div>
+        <div><dt>本文つきコミットの割合</dt><dd id="stat-body">–</dd></div>
+        <div><dt>主な弱点</dt><dd id="stat-weak">–</dd></div>
+      </dl>
+    </div>
+
+    <h3>観点別のスコア</h3>
+    <ul class="rulebars" id="rulebars"></ul>
+
+    <h3>コミット別の採点</h3>
+    <div class="table-wrap">
+      <table id="commit-table">
+        <thead>
+          <tr><th>#</th><th>評価</th><th>点</th><th>件名</th><th>指摘</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3>処方箋</h3>
+    <div class="prescription">
+      <p>最も点の低かったコミット
+        「<strong id="worst-subject"></strong>」（<span id="worst-score"></span>点）は、
+        次のように書き直すと診断が通ります。</p>
+      <pre id="rewrite"></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>名古屋工業大学 ソフトウェア工学 期末課題7 — 生成AI（Claude Code）で作成 /
+     <a href="/docs">API ドキュメント</a></p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
